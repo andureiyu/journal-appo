@@ -11,10 +11,21 @@ import SwiftData
 @main
 struct JournalAppoApp: App {
     @AppStorage("appearanceMode") private var appearanceMode = AppearanceMode.system
+    @AppStorage("hasSeenOnboarding") private var hasSeenOnboarding = false
 
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            Group {
+                if hasSeenOnboarding {
+                    ContentView()
+                } else {
+                    OnboardingView {
+                        withAnimation(.easeInOut(duration: 0.4)) {
+                            hasSeenOnboarding = true
+                        }
+                    }
+                }
+            }
                 .tint(.brandGreen)
                 .preferredColorScheme(appearanceMode.colorScheme)
                 .animation(.easeInOut(duration: 0.3), value: appearanceMode)
