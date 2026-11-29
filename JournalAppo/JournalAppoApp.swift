@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import SwiftData
 
 @main
 struct JournalAppoApp: App {
@@ -13,5 +14,7 @@ struct JournalAppoApp: App {
         WindowGroup {
             ContentView()
         }
+        // Creates the on-disk store and injects the model context into the environment.
+        .modelContainer(for: JournalEntry.self)
     }
 }
