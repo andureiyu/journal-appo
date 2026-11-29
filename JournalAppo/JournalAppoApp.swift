@@ -10,9 +10,14 @@ import SwiftData
 
 @main
 struct JournalAppoApp: App {
+    @AppStorage("appearanceMode") private var appearanceMode = AppearanceMode.system
+
     var body: some Scene {
         WindowGroup {
             ContentView()
+                .tint(.brandGreen)
+                .preferredColorScheme(appearanceMode.colorScheme)
+                .animation(.easeInOut(duration: 0.3), value: appearanceMode)
         }
         // Creates the on-disk store and injects the model context into the environment.
         .modelContainer(for: JournalEntry.self)

@@ -21,39 +21,23 @@ struct NewEntryView: View {
     var body: some View {
         NavigationStack {
             Form {
-                Section("Title") {
+                Section {
                     TextField("Title", text: $title)
+                        .font(.title3.weight(.semibold))
                 }
 
-                Section("How are you feeling?") {
-                    HStack {
-                        ForEach(Mood.allCases) { option in
-                            Button {
-                                mood = option
-                            } label: {
-                                Image(option.iconName)
-                                    .resizable()
-                                    .scaledToFit()
-                                    .frame(width: 40, height: 40)
-                                    .padding(6)
-                                    .background(
-                                        Circle().fill(mood == option ? Color.accentColor.opacity(0.25) : .clear)
-                                    )
-                            }
-                            .buttonStyle(.plain)
-                            .frame(maxWidth: .infinity)
-                            .accessibilityLabel(option.displayName)
-                            .accessibilityAddTraits(mood == option ? .isSelected : [])
-                        }
-                    }
+                Section("Mood") {
+                    MoodPicker(selection: $mood)
                 }
 
-                Section("Entry") {
+                Section("Note") {
                     TextEditor(text: $text)
-                        .frame(minHeight: 200)
+                        .frame(minHeight: 220)
                 }
             }
-            .navigationTitle("New Entry")
+            .scrollContentBackground(.hidden)
+            .background(Color.appBackground)
+            .navigationTitle("New Note")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
@@ -61,6 +45,7 @@ struct NewEntryView: View {
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Save", action: save)
+                        .fontWeight(.semibold)
                         .disabled(!canSave)
                 }
             }
@@ -80,5 +65,6 @@ struct NewEntryView: View {
 
 #Preview {
     NewEntryView()
+        .tint(.brandGreen)
         .modelContainer(for: JournalEntry.self, inMemory: true)
 }
